@@ -1,79 +1,126 @@
-# APLICACIÓ DE GESTIÓ D’INCIDÈNCIES INFORMÀTIQUES
+# 🎫 Incident Management System
 
-La finalitat d’aquest projecte és desenvolupar una aplicació web que permeti registrar i gestionar incidències informàtiques dins d’una empresa o institut.
+A full-stack web application for managing IT support incidents within an organization (e.g., an educational institution). Built as a final project for Web Application Development (DAW), following SCRUM methodology with Taiga.
 
-Els usuaris podran crear incidències indicant el departament i una descripció del problema. L'Administrador podrà assignar-les a tècnics, establir prioritats i gestionar-ne el seguiment. Els tècnics registraran les actuacions realitzades i el temps dedicat a cada incidència.
+## 📋 Overview
 
-També s’inclou un sistema d’estadístiques d’accés i logs utilitzant MongoDB.
+The system allows staff members to report IT incidents, which are then triaged, assigned to technicians, tracked through multiple actions, and resolved. It also includes a MongoDB-based access logging and analytics module.
 
-# GRUP
+## ✨ Features
 
-Grup 12
+### 👤 User
+- Submit new incidents (department, date, description)
+- Check the status and progress of an incident
+- View visible technician updates
 
-# INTEGRANTS
+### 🛠️ IT Manager
+- Review and assign incidents to technicians
+- Classify incidents by type and set priority (High / Medium / Low)
 
-- Fode Konte  
-- Jordi Mendoza
+### 👨‍💻 Technician
+- Register actions taken on incidents (description, time spent, visibility)
+- Mark incidents as resolved
+- View workload reports grouped by priority (3-table SQL JOIN with aggregation)
 
-# FUNCIONALITATS PRINCIPALS
+### 📊 Admin
+- Department consumption reports (incidents and time spent per department, using SQL subqueries)
+- Access statistics dashboard (MongoDB aggregation pipelines): total visits, most visited pages, most active users, usage trends over time, with filters by date/user/page
 
-## 👤 Usuari
-- Registrar noves incidències
-- Consultar l’estat d’una incidència
-- Visualitzar actuacions visibles
+## 🛠️ Tech Stack
 
-## 🛠️ Responsable Informàtic
-- Assignar incidències a tècnics
-- Assignar prioritats
-- Classificar incidències
+| Layer | Technology |
+|---|---|
+| Backend | PHP (procedural) |
+| Relational DB | MySQL |
+| Logging / Analytics | MongoDB |
+| Frontend | HTML, CSS, Bootstrap, JavaScript, Chart.js |
+| Containerization | Docker / Docker Compose |
+| DB Admin Tools | Adminer, Mongo Express |
+| Version Control | Git / GitHub (feature branches + pull requests) |
 
-## 👨‍💻 Tècnic
-- Registrar actuacions
-- Afegir temps dedicat
-- Finalitzar incidències
+## 🏗️ Architecture
 
-## 📊 Administrador
-- Consultar estadístiques d’accés
-- Visualitzar logs i gràfics
+- Classic procedural PHP, each `.php` file acts as an independent endpoint (no framework, no router)
+- Direct database access via PDO/MySQLi with prepared statements (SQL injection protection)
+- Session-based access control by role
+- MongoDB used exclusively for access logging, with aggregation pipelines for the admin analytics panel (documented in `db_init/docs/mongodb-pipelines.md`)
+- Fully containerized development environment (`docker compose up -d`)
 
+## 🚀 Getting Started
 
-# TECNOLOGIES UTILITZADES
+### Prerequisites
+- Docker and Docker Compose installed
 
-- PHP
-- HTML / CSS
-- JavaScript
-- Bootstrap
-- MySQL
-- MongoDB
-- Chart.js
+### Run the project
 
-# ENTORN DE DESENVOLUPAMENT
+```bash
+git clone https://github.com/fodekonte/incident-management-system.git
+cd incident-management-system
+docker compose up -d
+```
 
-## Accés local
+### Access points
 
-- Aplicació web → http://localhost:8081
-- Adminer → http://localhost:8082
-- Mongo Express → http://localhost:8084
+| Service | URL |
+|---|---|
+| Web application | http://localhost:8082 |
+| Adminer (MySQL admin) | http://localhost:8083 |
+| Mongo Express (MongoDB admin) | http://localhost:8084 |
 
+The MySQL database is automatically initialized with the schema and sample data from the `db_init/` folder on first run.
 
-# CONFIGURACIÓ (.env)
+## 📂 Project Structure
+incident-management-system/
 
-La connexió a les bases de dades es configura mitjançant variables d’entorn.
+├── web/                  # PHP application (endpoints, logic, assets)
 
-MYSQL_USER=user
+│   ├── index.php
 
-MYSQL_PASSWORD=password
+│   ├── crear_incidencia.php
 
-MYSQL_ROOT_PASSWORD=rootpassword
+│   ├── incidencies.php
 
-MONGODB_URI=mongodb://mongo:27017
+│   ├── detall_incidencia.php
 
-# URLS DEL PROJECTE
+│   ├── afegir_actuacio.php
 
+│   ├── informe_tecnics.php
 
-## 🎨 Prototipatge / Wireframing
-https://design.penpot.app/#/view?file-id=d59e570a-957f-8047-8007-eed93bd8e2e4&page-id=d59e570a-957f-8047-8007-eed93bd8e2e5&section=interactions&index=0&share-id=bdb38471-86c5-8118-8008-09361b10723d
+│   ├── informe_departaments.php
 
-## 🌐 Projecte desplegat
+│   ├── estadistiques.php
 
-https://g12.daw.inspedralbes.cat
+│   ├── connexio.php          # MySQL connection
+
+│   ├── connexio_mongo.php     # MongoDB connection
+
+│   ├── logger.php             # Access logging middleware
+
+│   └── ...
+
+├── sql/init.sql          # Database schema and seed data
+
+├── db_init/docs/          # MongoDB aggregation pipeline documentation
+
+├── doc/                   # ER diagram and wireframes (Penpot)
+
+└── docker-compose.yml
+
+## 🗄️ Database Design
+
+The relational schema (departments, employees, technicians, incidents, actions) was designed using an Entity-Relationship model and translated into MySQL tables with the corresponding primary and foreign keys. The full ER diagram is available in [`/doc`](./doc).
+
+## 🎨 Design / Wireframes
+
+Application screens were prototyped in Penpot:
+👉 [View prototype](https://design.penpot.app/#/view?file-id=d59e570a-957f-8047-8007-eed93bd8e2e4&page-id=d59e570a-957f-8047-8007-eed93bd8e2e5&section=interactions&index=0&share-id=bdb38471-86c5-8118-8008-09361b10723d)
+
+## 👥 Team
+
+Developed as part of a 2-person team using SCRUM methodology (Taiga):
+- **Fode Konte**
+- **Jordi Mendoza**
+
+## 📄 License
+
+See [LICENSE](./LICENSE) for details.
