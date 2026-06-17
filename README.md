@@ -124,3 +124,11 @@ Developed as part of a 2-person team using SCRUM methodology (Taiga):
 ## 📄 License
 
 See [LICENSE](./LICENSE) for details.
+
+## 🌐 Projecte desplegat
+
+https://g12.daw.inspedralbes.cat
+
+## 📸 Screenshots & Demo
+
+🎥 [Ver demo en vídeo](https://www.youtube.com/watch?v=eNj1IjbN92Y) 
